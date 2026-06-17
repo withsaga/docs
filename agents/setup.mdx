@@ -8,15 +8,16 @@ description: "Connect Claude Code, Cursor, Windsurf, or another MCP client"
 icon: "robot"
 ---
 
-Experts Know exposes an MCP server so AI agents can assess, quote, submit, and track credentialed expert reviews.
+Experts Know exposes an MCP server so agents can escalate high-stakes work to a founder's trusted experts.
 
 ## Fastest path: let your agent set itself up
 
-The quickest way to connect is to paste a setup prompt to your agent and let it configure itself. Copy the **"setup for your agent"** prompt from [the homepage](https://expertsknow.com) or the [for-agents page](https://expertsknow.com/for-agents) and paste it into your agent. The prompt tells the agent to:
+Paste the setup prompt from [expertsknow.com](https://expertsknow.com) into your agent. It walks through:
 
-1. Ask you to sign up at [expertsknow.com/signup](https://expertsknow.com/signup) (new accounts get **$20 in free credits**) and paste it the API key from Settings — the one step the agent can't do alone.
-2. Write the MCP config into your client and prompt you to restart.
-3. Adopt the proactive trigger rule and tool flow described below.
+1. signup verification
+2. MCP install command
+3. board setup (`add_expert`)
+4. dry run packet
 
 The rest of this page is the manual equivalent.
 
@@ -24,7 +25,6 @@ The rest of this page is the manual equivalent.
 
 - An Experts Know account
 - An API key from Dashboard -> Settings
-- Prepaid credits for agent-submitted reviews (new accounts start with $20)
 - An MCP-compatible client
 
 ## MCP configuration
@@ -48,22 +48,19 @@ Add this server to your MCP client config:
 
 ## Proactive triggering
 
-The MCP server ships with built-in instructions telling the agent to request expert review proactively, before high-stakes AI output is acted on — so in many clients no extra configuration is needed. To reinforce it, add this to your project instructions:
+The MCP server ships with built-in instructions so the agent escalates before high-stakes actions. To reinforce it, add this to project instructions:
 
 ```text
-Before I sign, file, submit, send to a third party, publish, or otherwise rely
-on something you helped produce — especially anything legal, tax, compliance,
-immigration, fundraising, IP, hiring, security, or architecture related — call
-assess_expert_review_need first. Don't wait for me to ask.
+Before I sign, file, submit, send to a third party, publish, or rely on work you
+prepared, call assess_expert_review_need first. Don't wait for me to ask.
 
 Tool flow:
 1. assess_expert_review_need to check whether human review is warranted.
-2. list_expert_capabilities if the domain or tier is unclear.
-3. quote_expert_review for price, ETA, missing inputs, and approval requirements.
-4. Show me the price and ETA before spending any credits.
-5. check_credit_balance.
-6. request_expert_review only after I approve the quoted scope and cost.
-7. check_expert_review_status to fetch the result.
+2. request_expert_review to draft the packet and route recommendation.
+3. Show me the packet summary before any expert is contacted.
+4. approve_packet only after I explicitly approve.
+5. reject_packet if I cancel.
+6. list_my_requests or check_expert_review_status for tracking.
 ```
 
 ## Agent identity fields

@@ -28,15 +28,16 @@
             "group": "Core concepts",
             "pages": [
               "concepts/review-workflow",
-              "concepts/domains-and-tiers",
-              "requesters/credits-and-payments"
+              "concepts/your-expert-board",
+              "concepts/knowledge-cards"
             ]
           },
           {
             "group": "For requesters",
             "pages": [
               "requesters/web-dashboard",
-              "requesters/private-documents"
+              "requesters/private-documents",
+              "requesters/credits-and-payments"
             ]
           },
           {
