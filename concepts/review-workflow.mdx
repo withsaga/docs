@@ -1,65 +1,48 @@
 ---
 title: "Review workflow"
-description: "How expert-review requests move through Experts Know"
+description: "How a review packet is assembled, approved, routed, and returned"
 "og:title": "Review workflow | Experts Know Docs"
-"og:description": "How expert-review requests move through Experts Know"
+"og:description": "How a review packet is assembled, approved, routed, and returned"
 "twitter:title": "Review workflow | Experts Know Docs"
-"twitter:description": "How expert-review requests move through Experts Know"
+"twitter:description": "How a review packet is assembled, approved, routed, and returned"
 icon: "diagram-project"
 ---
 
-Experts Know separates preparation from credentialed judgment. AI or a user prepares the request; a professional reviews the work before the user acts on it.
+This page is about process only: how work moves from draft to decision.  
+For board composition and routing authority, see [Your expert board](/concepts/your-expert-board).
 
-## Request lifecycle
+## Packet lifecycle
 
 | Status | Meaning |
 | --- | --- |
-| `pending_pricing` | A custom request needs admin scoping before payment or credit debit. |
-| `pending_payment` | A web request was created and is waiting for Stripe Checkout. |
-| `submitted` | Payment or credits are complete and the request is ready for matching. |
-| `matched` | An expert has been assigned. |
+| `drafting_packet` | Agent or user is preparing context for submission. |
+| `pending_founder_approval` | Packet is assembled and waiting for founder approval. |
+| `submitted` | Approved packet is ready for expert assignment. |
+| `matched` | Expert has been assigned. |
 | `in_review` | The expert is actively reviewing the request. |
-| `completed` | The expert review is complete and available. |
-| `refunded` | The request was refunded. |
-| `cancelled` | The request was cancelled. |
+| `completed` | Expert decision is complete and available to the founder and agent. |
+| `cancelled` | Request was rejected before or during review. |
 
-## Web flow
+## End-to-end flow
 
 <Steps>
-  <Step title="User submits a review request">
-    The web form sends the request with `source_channel: "web"`.
+  <Step title="Agent (or founder) assembles a packet">
+    The packet includes business context, what has already been decided, source documents, the exact question, and scope flags.
   </Step>
-  <Step title="Experts Know creates payment">
-    Standard tier requests create a `pending_payment` request and return a Stripe Checkout URL.
+  <Step title="Founder approval gate">
+    The packet is shown for approval, edits, or cancellation before it reaches an expert.
   </Step>
-  <Step title="Stripe webhook marks it submitted">
-    Once Checkout completes, the request moves to `submitted` and the team is notified.
+  <Step title="Route to the right expert">
+    After approval, Experts Know routes the packet according to registry scope and escalation rules.
   </Step>
-  <Step title="Review is delivered">
-    Completed reviews appear in the dashboard and are emailed to the requester.
+  <Step title="Expert reviews and decides">
+    The expert responds to the judgment call, not intake cleanup.
+  </Step>
+  <Step title="Decision is returned and recorded">
+    The outcome is delivered to dashboard and agent surfaces, then stored as structured memory for future similar packets.
   </Step>
 </Steps>
 
-## Agent flow
+## Legal worked example
 
-<Steps>
-  <Step title="Agent assesses whether review is needed">
-    `assess_expert_review_need` runs the safety router before the user acts on high-stakes output. It returns whether review is recommended and the domain, tier, and scope to quote next.
-  </Step>
-  <Step title="Agent quotes the request">
-    `quote_expert_review` returns price, ETA, missing inputs, required credits, and approval requirements.
-  </Step>
-  <Step title="Agent checks credits">
-    `check_credit_balance` confirms the user has enough prepaid balance.
-  </Step>
-  <Step title="Agent submits after approval">
-    `request_expert_review` evaluates spending policy and atomically debits credits before creating the request.
-  </Step>
-  <Step title="Agent tracks status">
-    `check_expert_review_status` retrieves current status and the completed review.
-  </Step>
-</Steps>
-
-<Warning>
-  Agent requests can be blocked by spending policy, insufficient credits, or the per-user rate limit of 5 review requests per hour.
-</Warning>
+An agent drafts an NDA and detects signature risk. It creates a packet with counterparty, term summary, fallback positions, and the specific question ("is the indemnity carve-out acceptable?"). The founder approves, the packet routes to counsel, and counsel returns the decision with rationale. That decision is then reused when the next NDA arrives.

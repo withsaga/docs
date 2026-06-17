@@ -8,7 +8,7 @@ description: "Quote expert review cost, ETA, missing inputs, and policy requirem
 icon: "file-invoice-dollar"
 ---
 
-Agents should quote before submitting any paid review.
+Agents should quote before submitting a review packet via API. The quote returns cost, ETA, missing inputs, and whether founder approval is required before the packet can proceed.
 
 ## Create a quote
 
@@ -53,4 +53,6 @@ POST /api/quote
 
 ## Approval handling
 
-If `explicit_approval_required` is true, the agent should show the quote to the user and ask for approval. After approval, submit the request with `approval_confirmed: true`.
+If `explicit_approval_required` is true, the agent must stop and ask the founder for explicit approval — show the quote summary and do not proceed automatically.
+
+After the founder approves, submit via `POST /api/requests` with `approval_confirmed: true`. Do not set `approval_confirmed` unless the founder has explicitly approved the quoted scope, cost, and any policy-triggering conditions.

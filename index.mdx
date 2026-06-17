@@ -1,26 +1,29 @@
 ---
 title: "Experts Know"
-description: "Credentialed human review for AI-assisted work"
+description: "The human advisory board layer for your AI agents"
 "og:title": "Experts Know Docs"
-"og:description": "Credentialed human review for AI-assisted work"
+"og:description": "The human advisory board layer for your AI agents"
 "twitter:title": "Experts Know Docs"
-"twitter:description": "Credentialed human review for AI-assisted work"
+"twitter:description": "The human advisory board layer for your AI agents"
 icon: "rectangle-terminal"
 ---
 
-Experts Know lets founders and AI agents route high-stakes work to credentialed professionals before it is signed, filed, submitted, implemented, or relied on.
+Experts Know is the escalation layer between a founder's AI agents and the experts they already trust.
 
-AI can draft, research, compare options, and prepare context. Experts Know handles the professional review step for work with legal, tax, compliance, immigration, intellectual-property, hiring, security, fundraising, or architecture exposure.
+Your agent does the draft work, Experts Know builds a clean review packet, routes it to the right expert, records the decision, and improves the next interaction.
 
 <CardGroup cols={2}>
   <Card title="Start with the product flow" icon="diagram-project" href="/quickstart">
-    Learn how a request moves from draft to quote, payment, expert review, and delivery.
+    Learn the setup path and the review packet flow end to end.
   </Card>
   <Card title="Connect an AI agent" icon="robot" href="/agents/setup">
-    Configure MCP so an agent can quote, submit, and track expert reviews.
+    Configure MCP so your agent can escalate and route work safely.
   </Card>
-  <Card title="Review domains and tiers" icon="layer-group" href="/concepts/domains-and-tiers">
-    Understand supported expert domains, standard tiers, SLAs, and custom pricing.
+  <Card title="Build your expert board" icon="layer-group" href="/concepts/your-expert-board">
+    Define who is on your board, what they cover, and when to escalate.
+  </Card>
+  <Card title="How agents learn" icon="brain" href="/concepts/knowledge-cards">
+    See how approvals and feedback become Knowledge Cards over time.
   </Card>
   <Card title="Use the API" icon="code" href="/api-reference/introduction">
     Call the REST API directly with an API key.
@@ -29,30 +32,30 @@ AI can draft, research, compare options, and prepare context. Experts Know handl
 
 ## What Experts Know is for
 
-Use Experts Know when AI output will affect a material decision or external action:
+Use Experts Know when AI output is about to affect a real decision or external action:
 
 - A founder is about to send or sign a contract.
 - A company is preparing a tax election, filing, or equity decision.
 - A team is submitting compliance, privacy, security, immigration, or fundraising materials.
-- An AI agent has prepared work that should not rest on model output alone.
+- An agent has prepared work that should not rest on model output alone.
 
-## What happens after submission
+## The flywheel
 
 <Steps>
-  <Step title="The user or agent packages the request">
-    Include the domain, question, context, scope, tier, requester email, and any private document.
+  <Step title="Agent does the work">
+    The agent drafts, compares, and prepares options in context.
   </Step>
-  <Step title="Experts Know resolves pricing">
-    Standard tiers use configured prices. Custom requests enter admin scoping.
+  <Step title="Experts Know assembles and routes a review packet">
+    The packet is structured for the right expert, with context, docs, and scope flags.
   </Step>
-  <Step title="Payment or credits authorize the request">
-    Web requests use Stripe Checkout. Agent requests debit prepaid credits.
+  <Step title="Expert reviews and decides">
+    The expert focuses on high-judgment questions, not intake cleanup.
   </Step>
-  <Step title="An expert completes the review">
-    The review is delivered to the dashboard, by email, and through status APIs for agents.
+  <Step title="Decision memory improves the next run">
+    Approvals, rejections, and comments become structured learning for future packets.
   </Step>
 </Steps>
 
 <Tip>
-  Agents should call `assess_expert_review_need` before the user acts on high-stakes output, quote the review, show the user the price and approval requirements, check credit balance, then submit only after the user approves.
+  The first review might take an hour. By the fifth similar review, packets are usually faster and cleaner because the agent has learned the expert's preferred format and flags.
 </Tip>

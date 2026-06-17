@@ -1,10 +1,10 @@
 ---
 title: "Credits"
-description: "Check balance, list transactions, and create credit checkout sessions"
+description: "Check balance, list transactions, and fund packet submissions"
 "og:title": "Credits | Experts Know Docs"
-"og:description": "Check balance, list transactions, and create credit checkout sessions"
+"og:description": "Check balance, list transactions, and fund packet submissions"
 "twitter:title": "Credits | Experts Know Docs"
-"twitter:description": "Check balance, list transactions, and create credit checkout sessions"
+"twitter:description": "Check balance, list transactions, and fund packet submissions"
 icon: "coins"
 ---
 
@@ -14,7 +14,7 @@ icon: "coins"
 GET /api/credits
 ```
 
-Returns the authenticated user's balance and recent transactions.
+Returns the authenticated user's balance and recent transactions. Agent-submitted packets debit credits atomically when `POST /api/requests` succeeds and policy allows.
 
 ```json
 {

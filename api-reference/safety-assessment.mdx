@@ -8,7 +8,7 @@ description: "Assess whether high-stakes AI work needs credentialed review"
 icon: "shield-exclamation"
 ---
 
-The safety router decides whether AI-assisted work should be routed to a credentialed expert before the user acts on it. It is the endpoint behind the `assess_expert_review_need` MCP tool, and it returns the `domain`, `tier`, and `scope` to use when quoting.
+The safety router decides whether AI-assisted work should escalate to an expert before the founder acts on it. It is the endpoint behind the `assess_expert_review_need` MCP tool, and it returns the `domain`, `tier`, and `scope` to use when assembling and quoting a review packet.
 
 ## Assess review need
 
@@ -66,7 +66,7 @@ Response:
 | `recommended_tier` | Suggested tier to quote. |
 | `triggers` | Action and domain signals that fired. |
 | `reasons` | Human-readable justification. |
-| `review_scope` | Scope string to pass to `quote_expert_review`. |
+| `review_scope` | Scope string for packet assembly and `quote_expert_review`. |
 | `required_inputs` | Inputs the expert will need. |
 | `next_step` | `quote_expert_review` or `continue_without_review`. |
 

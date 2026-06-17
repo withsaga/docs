@@ -1,14 +1,16 @@
 ---
 title: "Requests"
-description: "Create, list, and check expert-review requests"
+description: "Create, list, and check review packets via the requests API"
 "og:title": "Requests | Experts Know Docs"
-"og:description": "Create, list, and check expert-review requests"
+"og:description": "Create, list, and check review packets via the requests API"
 "twitter:title": "Requests | Experts Know Docs"
-"twitter:description": "Create, list, and check expert-review requests"
+"twitter:description": "Create, list, and check review packets via the requests API"
 icon: "inbox"
 ---
 
-## Create a request
+## Create a review packet
+
+Submit a structured review packet via `POST /api/requests`. The API request creates the packet record and, when policy and payment allow, advances it toward expert routing.
 
 ```http
 POST /api/requests
@@ -41,7 +43,7 @@ POST /api/requests
 
 ### Agent response
 
-For `source_channel: "mcp"`, the API evaluates policy, rate limits, and credits before creating a submitted request.
+For `source_channel: "mcp"`, the API evaluates policy, rate limits, and credits before accepting the packet. When `approval_confirmed` is required, the founder must have explicitly approved before submission.
 
 ```json
 {
@@ -81,7 +83,7 @@ Custom requests return:
 GET /api/requests/{request_id}
 ```
 
-Authenticated requesters get details including domain, tier, price, created time, ETA, and completed review summary when available.
+Authenticated requesters get packet details including domain, tier, price, created time, ETA, routing state, and completed expert decision when available.
 
 Unauthenticated callers receive only minimal status.
 
@@ -91,4 +93,4 @@ Unauthenticated callers receive only minimal status.
 GET /api/requester/requests
 ```
 
-Returns the authenticated requester's review history, including status, source channel, agent identity, price, and review summaries.
+Returns the authenticated requester's packet history, including status, source channel, agent identity, price, and expert decision summaries.

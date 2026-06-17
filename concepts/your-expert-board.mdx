@@ -1,0 +1,63 @@
+---
+title: "Your expert board"
+description: "Expert Registry basics: who is on your board, what they cover, and when to escalate"
+"og:title": "Your expert board | Experts Know Docs"
+"og:description": "Expert Registry basics: who is on your board, what they cover, and when to escalate"
+"twitter:title": "Your expert board | Experts Know Docs"
+"twitter:description": "Expert Registry basics: who is on your board, what they cover, and when to escalate"
+icon: "users"
+---
+
+This page is about people and routing authority: who is on the board, how scope is defined, and how escalation rules decide who gets what.
+
+## What the Expert Registry is
+
+The Expert Registry is your trusted expert graph:
+
+- Who each expert is (`name`, `role`, credentials)
+- What each expert covers (domains and scope)
+- What they do **not** cover (explicit exclusions)
+
+Think of it as a routing contract for your agent:
+
+> "Use David Smith for financing docs, equity grants, and commercial contracts over $50K. Do not ask for employment or immigration advice."
+
+## Add experts and define scope
+
+Start with experts you already trust. For each expert, define:
+
+- **Primary domains**: legal, tax, compliance, security, architecture, etc.
+- **Handles**: specific work types they want (for legal, examples: NDA redlines, SAFE terms, financing docs)
+- **Does not handle**: exclusions that should never be routed to them
+- **Escalation boundaries**: dollar thresholds, jurisdiction constraints, deadline sensitivity, or risk triggers
+
+Clear scope definition prevents two common failures: routing too much to one person and routing sensitive work to the wrong person.
+
+## How escalation rules work
+
+Escalation rules are the authority router between agent output and expert judgment.
+
+At runtime, Experts Know evaluates:
+
+1. The work type and risk signals
+2. Registry scope and exclusions
+3. Active expert availability
+4. Founder approval state
+
+Then it routes to the best in-scope expert.
+
+## Legal worked example
+
+Suppose your board includes one lawyer:
+
+- Handles: commercial contracts, financing docs, equity grants
+- Excludes: employment law, immigration
+- Trigger rule: route any contract over $50K or any pre-signature investor document
+
+An agent preparing a SAFE packet triggers routing to this lawyer.  
+An employment offer packet is blocked from this lawyer and must route elsewhere.
+
+## Related concepts
+
+- For process flow, see [Review workflow](/concepts/review-workflow).
+- For compounding behavior over time, see [How agents learn](/concepts/knowledge-cards).
